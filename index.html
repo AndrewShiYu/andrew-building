@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iyd2oPadyT+YltZhmrgKsNPN7OTeVtfPcgRKfnsPdrI=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-l6KCdreM15FBxxenfyUe2TA+KgFifaqhsRlLEcNkT7I=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MLTB0Bpr2CPaiCKs6LJIMqyGcPlUcxEx3+8mEZeNhP4=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-l6KCdreM15FBxxenfyUe2TA+KgFifaqhsRlLEcNkT7I=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="package" content="396def53f3c55fd1575411f1b5e57b5417b0054c7d6b6e358b80950d85c097d9">
+<meta name="package" content="39d4e30cf77604dea614d908795ae88f05117e2a7b87b8130916532401ab8914">
 <title>Building · 个人工作区</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
@@ -37,6 +37,9 @@ p,summary,#feedback,.privacy{line-height:1.65}
 p{font-size:18px;color:#52677c;max-width:20em}
 #unlock{position:relative;border-radius:35px;background:#446b97;color:#fff;overflow:hidden;padding:16px 22px;gap:12px;margin:30px 0 12px;font-size:17px;font-weight:500;line-height:24px;min-height:56px}
 #unlock:hover{background:#365c89}
+#migration p{font-size:16px}
+#migration:not([hidden]) + #unlock{margin-top:16px}
+#skip{width:100%;font-size:15px;margin:6px 0}
 #unlock .arrow{margin-left:auto}
 #key{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:pointer}
 [aria-busy=true] #unlock{opacity:.68;cursor:wait}
@@ -147,11 +150,18 @@ iframe{width:100%;height:100%;display:block;border:none}
     </figure>
     <section class="access">
       <div class="note"><span class="dot"></span>PERSONAL ACCESS</div>
-      <h1 data-zh="个人工作区" data-en="Your workspace">个人工作区</h1>
-      <p data-zh="用钥匙文件打开导览和空间布置。" data-en="Choose your key file to open the building guide and arrange the rooms.">用钥匙文件打开导览和空间布置。</p>
+      <div id="intro">
+        <h1 data-zh="个人工作区" data-en="Your workspace">个人工作区</h1>
+        <p data-zh="用钥匙文件打开导览和空间布置。" data-en="Choose your key file to open the building guide and arrange the rooms.">用钥匙文件打开导览和空间布置。</p>
+      </div>
+      <div id="migration" hidden>
+        <h1 data-zh="迁移本机方案" data-en="Transfer local plans">迁移本机方案</h1>
+        <p data-zh="新钥匙已验证。请再选一次旧钥匙，把这台设备上的方案改用新钥匙保存。跳过会保留旧记录，新方案将分开保存。" data-en="Your new key works. Choose the previous key once to re-encrypt plans on this device. If you skip, old records stay here and new plans are saved separately."></p>
+      </div>
       <label id="unlock">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 14.1A6.3 6.3 0 1 0 10 8.5L2.7 16v5.3H8v-3h3v-2.5l1.9-1.9a6 6 0 0 0 2.7.2Z"/><circle cx="16.7" cy="7.1" r="1.5"/></svg>
-        <span data-zh="选择钥匙文件" data-en="Choose key file">选择钥匙文件</span>
+        <span id="choose" data-zh="选择钥匙文件" data-en="Choose key file">选择钥匙文件</span>
+        <span id="transfer" hidden data-zh="选择旧钥匙并迁移" data-en="Choose previous key">选择旧钥匙并迁移</span>
         <input id="key" type="file" accept=".txt,text/plain">
         <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
       </label>
@@ -162,6 +172,7 @@ iframe{width:100%;height:100%;display:block;border:none}
           <button id="enter" type="submit" data-zh="解锁" data-en="Unlock">解锁</button>
         </form>
       </details>
+      <button id="skip" hidden type="button" data-zh="跳过，另存新方案" data-en="Skip and start fresh">跳过，另存新方案</button>
       <div class="status">
         <progress id="wait" max="100" value="0" hidden></progress>
         <span id="feedback" role="status" aria-live="polite"></span>
@@ -201,10 +212,16 @@ iframe{width:100%;height:100%;display:block;border:none}
   const cipher = (iv, aad) => ({name: 'AES-GCM', iv, additionalData: utf.encode(aad)});
   const manifest = document.querySelector('meta[name="package"]').content;
   const maxIdle = 300000;
+  // Older tabs must not overwrite a record converted to a different key.
+  const slot = 'andrew.building.local.2';
+  const previousSlot = 'andrew.building.local.1';
+  const draftAAD = 'personal-building/drafts/v1';
   const fallback = new Map();
   const notices = {
     zh: {
       locked:'已锁定。', wrong:'解锁失败，请选择配套的钥匙文件。', verify:'正在验证钥匙…',
+      previous:'旧钥匙与本机方案不匹配，请重新选择。', transferring:'正在迁移本机方案…',
+      retry:'本机方案未能迁移，原记录已保留。请刷新后重试。',
       missing:'请用支持安全连接的浏览器打开此页。', loading:'正在载入工作区…',
       network:'暂时无法加载，请检查网络并刷新后重试。', busy:'正在加密保存…',
       saved:'已加密保存至本机', warning:'本机存储不可用，请导出方案留存',
@@ -212,6 +229,8 @@ iframe{width:100%;height:100%;display:block;border:none}
     },
     en: {
       locked:'Locked.', wrong:'Could not unlock. Choose the matching key file.', verify:'Checking your key…',
+      previous:'This key does not match the local plans. Try the previous key.', transferring:'Transferring local plans…',
+      retry:'Transfer failed. The old records are intact. Refresh and try again.',
       missing:'Open this page over HTTPS in a supported browser.', loading:'Opening your workspace…',
       network:'Unable to load. Check your connection and refresh to try again.', busy:'Saving securely…',
       saved:'Encrypted and saved on this device', warning:'Storage unavailable. Export your plans before leaving.',
@@ -222,7 +241,7 @@ iframe{width:100%;height:100%;display:block;border:none}
   function message(id = '') {
     status = id;
     $('feedback').textContent = id ? notices[locale][id] : '';
-    $('feedback').classList.toggle('bad', ['wrong', 'fail', 'network', 'missing'].includes(id));
+    $('feedback').classList.toggle('bad', ['wrong', 'previous', 'retry', 'fail', 'network', 'missing'].includes(id));
   }
   function translate(lang) {
     locale = lang;
@@ -252,9 +271,15 @@ iframe{width:100%;height:100%;display:block;border:none}
 
   function mode(loading) {
     $('gate').setAttribute('aria-busy', String(loading));
-    $('key').disabled = $('enter').disabled = $('secret').disabled = loading;
+    $('key').disabled = $('enter').disabled = $('secret').disabled = $('skip').disabled = loading;
     $('wait').hidden = !loading;
-    $('cancel').hidden = !loading;
+    $('cancel').hidden = !loading && !active?.resume;
+  }
+  function transferMode(on) {
+    $('intro').hidden = $('choose').hidden = on;
+    $('migration').hidden = $('transfer').hidden = $('skip').hidden = !on;
+    $('secret').value = $('key').value = '';
+    $('manual').open = false;
   }
   function close(id = 'locked') {
     const old = active;
@@ -272,10 +297,9 @@ iframe{width:100%;height:100%;display:block;border:none}
       old.files.clear();
       old.key = null;
     }
-    $('secret').value = $('key').value = '';
+    transferMode(false);
     $('inside').hidden = true;
     $('gate').hidden = false;
-    $('manual').open = false;
     $('state').textContent = '';
     mode(false);
     message(id);
@@ -322,21 +346,89 @@ iframe{width:100%;height:100%;display:block;border:none}
     ctx.packs.set(group, result);
     return result;
   }
+  async function importKey(text, usages) {
+    const bytes = toBytes(text.trim());
+    try {
+      if (bytes.length !== 32) throw Error('Invalid');
+      return await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, usages);
+    } finally { bytes.fill(0); }
+  }
+  async function readDrafts(key, backup) {
+    const [iv, record] = JSON.parse(backup);
+    const data = await crypto.subtle.decrypt(cipher(toBytes(iv), draftAAD), key, toBytes(record));
+    const drafts = JSON.parse(decoder.decode(data));
+    if (!drafts || typeof drafts !== 'object' || Array.isArray(drafts)) throw Error('Store');
+    return drafts;
+  }
+  async function sealDrafts(key, plaintext) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt(cipher(iv, draftAAD), key, plaintext);
+    return JSON.stringify([toText(iv), toText(data)]);
+  }
+  // Only reached after authenticating the new package. The previous key can
+  // decrypt one local record, never the new workspace or network resources.
+  async function migrate(ctx, previous) {
+    transferMode(true);
+    clearTimeout(ctx.loading);
+    ctx.loading = setTimeout(() => { if (ctx === active) lock(); }, maxIdle);
+    let feedback = '';
+    while (ctx === active) {
+      const text = await new Promise(resolve => {
+        const signal = ctx.controller.signal;
+        const cancel = () => ctx.resume(null);
+        ctx.resume = value => {
+          signal.removeEventListener('abort', cancel);
+          ctx.resume = null;
+          $('secret').value = $('key').value = '';
+          resolve(value);
+        };
+        signal.addEventListener('abort', cancel, {once:true});
+        mode(false);
+        message(feedback);
+        $('key').focus({preventScroll:true});
+      });
+      if (ctx !== active) return;
+      mode(true);
+      if (text === null) break;
+      message('transferring');
+      let drafts;
+      try {
+        drafts = await readDrafts(await importKey(text, ['decrypt']), previous);
+      } catch { feedback = 'previous'; continue; }
+      if (ctx !== active) return;
+      const json = JSON.stringify(drafts);
+      const record = await sealDrafts(ctx.key, utf.encode(json));
+      const checked = await readDrafts(ctx.key, record);
+      if (ctx !== active) return;
+      if (JSON.stringify(checked) !== json || localStorage.getItem(previousSlot) !== previous ||
+          localStorage.getItem(slot) !== null) throw Error('Changed');
+      localStorage.setItem(slot, record);
+      if (localStorage.getItem(slot) !== record) throw Error('Store');
+      if (localStorage.getItem(previousSlot) === previous) localStorage.removeItem(previousSlot);
+      break;
+    }
+    if (ctx !== active) return;
+    transferMode(false);
+    message('loading');
+  }
   async function openDrafts(ctx) {
     const key = ctx.key;
-    const slot = 'andrew.building.local.1';
-    const aad = 'personal-building/drafts/v1';
     const notify = id => {
       if (ctx === active) $('state').textContent = notices[locale][id];
     };
-    let drafts = {}, backup = fallback.get(slot), blocked = false;
-    if (!backup) try { backup = localStorage.getItem(slot); } catch { blocked = true; }
+    let drafts = {}, backup = fallback.get(slot), blocked = false, previous;
+    if (!backup) try {
+      backup = localStorage.getItem(slot);
+      if (backup === null) previous = localStorage.getItem(previousSlot);
+    } catch { blocked = true; }
+    if (previous) {
+      await migrate(ctx, previous);
+      if (ctx !== active) return;
+      backup = localStorage.getItem(slot);
+    }
     if (backup) {
       try {
-        const [iv, record] = JSON.parse(backup);
-        const data = await crypto.subtle.decrypt(cipher(toBytes(iv), aad), key, toBytes(record));
-        drafts = JSON.parse(decoder.decode(data));
-        if (!drafts || typeof drafts !== 'object' || Array.isArray(drafts)) throw Error('Store');
+        drafts = await readDrafts(key, backup);
       } catch { drafts = {}; blocked = true; }
     }
     notify(blocked || fallback.has(slot) ? 'warning' : 'ready');
@@ -349,9 +441,7 @@ iframe{width:100%;height:100%;display:block;border:none}
         const plaintext = utf.encode(JSON.stringify(drafts));
         notify('busy');
         writes = writes.then(async () => {
-          const iv = crypto.getRandomValues(new Uint8Array(12));
-          const data = await crypto.subtle.encrypt(cipher(iv, aad), key, plaintext);
-          const record = JSON.stringify([toText(iv),toText(data)]);
+          const record = await sealDrafts(key, plaintext);
           try {
             if (blocked) throw Error('Unavailable');
             localStorage.setItem(slot, record);
@@ -365,6 +455,7 @@ iframe{width:100%;height:100%;display:block;border:none}
   }
 
   async function unlock(text) {
+    if (active?.resume) return active.resume(text);
     if (active) return;
     $('secret').value = $('key').value = '';
     if (!globalThis.crypto?.subtle || !window.isSecureContext) return message('missing');
@@ -375,11 +466,8 @@ iframe{width:100%;height:100%;display:block;border:none}
     ctx.loading = setTimeout(() => { if (active === ctx) close('network'); }, 120000);
     let stage = 'wrong';
     try {
-      const bytes = toBytes(text.trim());
+      ctx.key = await importKey(text, ['decrypt','encrypt']);
       text = '';
-      if (bytes.length !== 32) throw Error('Invalid');
-      ctx.key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt','encrypt']);
-      bytes.fill(0);
       if (active !== ctx) return;
       const data = await read('list', manifest, ctx);
       if (active !== ctx) return;
@@ -398,6 +486,8 @@ iframe{width:100%;height:100%;display:block;border:none}
       }));
       if (active !== ctx) return;
       await writes;
+      if (active !== ctx) return;
+      stage = 'retry';
       const drafts = await openDrafts(ctx);
       if (active !== ctx) return;
       stage = 'fail';
@@ -441,12 +531,15 @@ iframe{width:100%;height:100%;display:block;border:none}
   $('key').addEventListener('change', async e => {
     const f = e.target.files?.[0];
     if (!f) return;
+    const pending = active;
     e.target.value = '';
     try {
       if (f.size > 128) throw Error('Size');
-      await unlock(await f.text());
-    } catch { message('wrong'); }
+      const text = await f.text();
+      if (pending === active) await unlock(text);
+    } catch { if (pending === active) message(active?.resume ? 'previous' : 'wrong'); }
   });
+  $('skip').onclick = () => active?.resume?.(null);
   $('access').onsubmit = e => { e.preventDefault(); unlock($('secret').value); };
   $('lock').onclick = $('cancel').onclick = lock;
   addEventListener('pagehide', () => { if (active) lock(); });
