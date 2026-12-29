@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iyd2oPadyT+YltZhmrgKsNPN7OTeVtfPcgRKfnsPdrI=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-l6KCdreM15FBxxenfyUe2TA+KgFifaqhsRlLEcNkT7I=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="package" content="396def53f3c55fd1575411f1b5e57b5417b0054c7d6b6e358b80950d85c097d9">
+<title>Building · 个人工作区</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{font-family:Graphik,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-synthesis:none;color:#203953;background:#fff;-webkit-text-size-adjust:100%}
+body,h1,p,figure{margin:0}
+button,label,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #c9d6e4;background:white;border-radius:28px;min-height:44px;padding:8px 18px}
+button:hover,button:focus-visible{background:#f0f5fa}
+button:disabled{opacity:.65}
+button:focus-visible,summary:focus-visible,input:focus-visible,#unlock:focus-within{outline:3px solid #87a5c6;outline-offset:4px}
+[hidden]{display:none!important}
+#gate{max-width:1152px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(25px,env(safe-area-inset-top)) max(34px,env(safe-area-inset-right)) max(42px,env(safe-area-inset-bottom)) max(34px,env(safe-area-inset-left))}
+header,.wordmark,.privacy,#unlock,form,.bar,.note{display:flex;align-items:center}
+header{justify-content:space-between;padding-bottom:21px;border-bottom:1px solid #e0e7ef}
+.wordmark{font-size:26px;letter-spacing:-.04em;line-height:1.3;font-weight:600;gap:12px}
+.wordmark svg,#unlock svg,.privacy svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none;width:22px;height:22px}
+.wordmark svg{width:32px;height:32px;color:#5e82ab}
+#language{font-size:14px;min-width:63px}
+.page{flex:1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(38px,7vw,92px);padding:42px 0}
+figure{position:relative;isolation:isolate;background:#eef5fb;border-radius:28px;overflow:hidden;aspect-ratio:1.01;display:grid;place-items:center}
+figure svg{display:block;max-width:100%;width:100%;height:100%;position:absolute;inset:0}
+.access{max-width:397px;width:100%}
+.note{font-size:12px;line-height:1.5;letter-spacing:.18em;font-weight:600;color:#51739a;gap:9px}
+.dot{width:7px;height:7px;background:#5e82ab;border-radius:100%}
+h1{font-size:clamp(32px,4.2vw,46px);letter-spacing:-.025em;line-height:1.26;font-weight:600;margin:14px 0 15px}
+p,summary,#feedback,.privacy{line-height:1.65}
+p{font-size:18px;color:#52677c;max-width:20em}
+#unlock{position:relative;border-radius:35px;background:#446b97;color:#fff;overflow:hidden;padding:16px 22px;gap:12px;margin:30px 0 12px;font-size:17px;font-weight:500;line-height:24px;min-height:56px}
+#unlock:hover{background:#365c89}
+#unlock .arrow{margin-left:auto}
+#key{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:pointer}
+[aria-busy=true] #unlock{opacity:.68;cursor:wait}
+summary{font-size:15px;color:#365b82;padding:10px 4px;min-height:44px}
+form{gap:8px;max-width:100%;padding:0 0 4px}
+#secret{border-radius:12px;background:white;padding:11px 13px;min-width:0;flex:1;font-size:16px;border:1px solid #bac9dc;min-height:46px}
+#enter{border-radius:12px;min-height:46px}
+.status{min-height:44px;display:grid;grid-template-columns:1fr auto;align-items:center}
+#feedback{font-size:15px;color:#496380}
+#feedback.bad{color:#954a2e}
+#cancel{border:0;background:transparent;text-decoration:underline;font-size:14px;padding:4px 7px}
+progress{width:100%;height:5px;grid-column:1/-1;accent-color:#5e82ab}
+.privacy{padding-top:17px;border-top:1px solid #dce4ee;gap:9px;align-items:flex-start;color:#586d81;font-size:14px}
+.privacy svg{width:17px;height:17px;margin-top:3px}
+#inside{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:white}
+.bar{padding:max(5px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) 5px max(13px,env(safe-area-inset-left));gap:12px;color:white;background:#29496d;font-size:14px}
+.bar b{flex:none;font-weight:500}
+#state{color:#e0eafa;flex:1;font-size:13px}
+#lock{min-height:38px;font-size:14px;padding:6px 15px;border-color:#d9e8f6;background:transparent;flex:none}
+#lock:hover{background:#385879}
+iframe{width:100%;height:100%;display:block;border:none}
+@media(max-width:899px){.page{gap:30px;grid-template-columns:1fr 1fr}h1{font-size:35px}p{font-size:17px}}
+@media(max-width:710px){
+ #gate{max-width:525px;padding:max(14px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+ header{padding:0;border:none}
+ .wordmark{font-size:22px;gap:8px}
+ .wordmark svg{width:28px;height:28px}
+ #language{min-width:56px;padding-inline:13px}
+ .page{display:flex;flex-direction:column;justify-content:center;gap:25px;padding:20px 0}
+ figure{width:100%;border-radius:19px;aspect-ratio:auto;height:clamp(160px,30vh,300px);height:clamp(160px,30dvh,300px)}
+ figure svg{width:100%;position:static}
+ .access{max-width:100%}
+ .note{font-size:11px}
+ h1{margin:9px 0 12px;font-size:32px}
+ p{font-size:17px;max-width:none}
+ #unlock{margin:22px 0 5px}
+ .status{min-height:30px}
+ .privacy{padding-top:13px}
+ .bar{gap:8px;font-size:13px}
+ #state{font-size:12px}
+ #lock{padding-inline:12px}
+}
+@media(max-height:560px) and (min-width:560px){
+ #gate{max-width:1000px;padding:9px 22px}
+ header{padding:0;border:0}
+ .page{display:grid;grid-template-columns:.85fr 1fr;gap:22px;padding:14px 0}
+ .note{display:none}
+ h1{font-size:27px;margin:0 0 8px}
+ p{font-size:16px}
+ #unlock{margin:12px 0 0;padding:11px 16px;min-height:46px}
+ .privacy{padding-top:9px}
+ .status{min-height:20px}
+ figure{width:100%;height:min(71vh,320px);aspect-ratio:auto}
+}
+</style>
+</head>
+<body>
+<main id="gate" aria-busy="false">
+  <header>
+    <div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10l14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>Building</div>
+    <button id="language" data-zh="EN" data-en="中文">EN</button>
+  </header>
+  <div class="page">
+    <figure aria-hidden="true">
+      <svg viewBox="0 0 520 520" width="520" height="520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" x="0" y="0" width="52" height="26" patternUnits="userSpaceOnUse">
+            <path d="M0 0l52 26M0 26L52 0" stroke="#8aabc7" fill="none" stroke-width=".65" opacity=".32"/>
+          </pattern>
+          <g id="level" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M67 244l193 96 193-96v11l-193 96-193-96z" fill="#b7cde1"/>
+            <path d="M260 340l193-96v11l-193 96z" fill="#8caacb"/>
+            <path d="M67 244l193-96 193 96-193 96z" fill="#f9fcff"/>
+            <path d="M98 244l162-80 162 80-162 80z" fill="#e8f1fa" stroke-width="1"/>
+            <path d="M260 164v-29l162 81v28z" fill="#d2e2f1"/>
+            <path d="M260 164v-29L98 216v28z" fill="#edf4fb"/>
+            <path d="M288 203l-56 28 56 28 56-28z" fill="#abc5df"/>
+            <path d="M232 231v-32l56 28v32z" fill="#bfd5eb"/>
+            <path d="M288 227v32l56-28v-32z" fill="#fff"/>
+            <path d="M232 199l56-28 56 28-56 28z" fill="#f4f9ff"/>
+            <path d="M156 274v-27l66 33v27z" fill="white"/>
+            <path d="M332 288v-30l90-45v31z" fill="#bacee5"/>
+            <path d="M354 277v-30m23 19v-30m22 19v-31"/>
+          </g>
+        </defs>
+        <path fill="url(#grid)" d="M0 0h520v520H0z"/>
+        <g fill="none" stroke="#4e759d">
+          <path d="M67 83v289m386-289v289M260 32v452M29 359l238 118 225-112" stroke-dasharray="3 6" opacity=".62"/>
+          <use href="#level" y="119"/>
+          <use href="#level" y="38"/>
+          <use href="#level" y="-43"/>
+          <g transform="translate(0 -124)" stroke-linejoin="round" stroke-width="1.5">
+            <path d="M67 244l193 96 193-96v11l-193 96-193-96z" fill="#c0d6e9"/>
+            <path d="M260 340l193-96v11l-193 96z" fill="#89a7c9"/>
+            <path d="M67 244l193-96 193 96-193 96z" fill="#fff"/>
+            <path d="M96 244l164-82 164 82-164 82z" fill="#dbeaf8"/>
+            <path d="M96 244l164-82v12l-152 76z" fill="#c7dbef"/>
+            <path d="M260 162l164 82-12 6-152-76z" fill="#b8d0e5"/>
+            <path d="M237 218l51-26 71 36-51 25z" fill="#bed5eb"/>
+            <path d="M237 218v-21l71 35v21z" fill="#f8fcff"/>
+            <path d="M308 232l51-26v22l-51 25z" fill="#a5c2dd"/>
+            <path d="M237 197l51-26 71 35-51 26z" fill="#fff"/>
+            <path d="M178 269l79 40 54-27-80-40z" fill="#fff"/>
+            <path d="M196 260l80 40m-63-49l81 40m-77-2l53-28" stroke-width="1"/>
+          </g>
+        </g>
+      </svg>
+    </figure>
+    <section class="access">
+      <div class="note"><span class="dot"></span>PERSONAL ACCESS</div>
+      <h1 data-zh="个人工作区" data-en="Your workspace">个人工作区</h1>
+      <p data-zh="用钥匙文件打开导览和空间布置。" data-en="Choose your key file to open the building guide and arrange the rooms.">用钥匙文件打开导览和空间布置。</p>
+      <label id="unlock">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 14.1A6.3 6.3 0 1 0 10 8.5L2.7 16v5.3H8v-3h3v-2.5l1.9-1.9a6 6 0 0 0 2.7.2Z"/><circle cx="16.7" cy="7.1" r="1.5"/></svg>
+        <span data-zh="选择钥匙文件" data-en="Choose key file">选择钥匙文件</span>
+        <input id="key" type="file" accept=".txt,text/plain">
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
+      </label>
+      <details id="manual">
+        <summary data-zh="也可以粘贴钥匙内容" data-en="Or paste your key">也可以粘贴钥匙内容</summary>
+        <form id="access" autocomplete="off">
+          <input id="secret" type="password" aria-label="粘贴钥匙内容" autocapitalize="none" autocomplete="off" autocorrect="off" maxlength="88" spellcheck="false">
+          <button id="enter" type="submit" data-zh="解锁" data-en="Unlock">解锁</button>
+        </form>
+      </details>
+      <div class="status">
+        <progress id="wait" max="100" value="0" hidden></progress>
+        <span id="feedback" role="status" aria-live="polite"></span>
+        <button id="cancel" hidden data-zh="取消" data-en="Cancel">取消</button>
+      </div>
+      <noscript>请用启用了 JavaScript 的浏览器打开。</noscript>
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+        <span data-zh="钥匙只在本机使用。5 分钟无操作后自动锁定。" data-en="Your key stays on this device. Locks after 5 minutes of inactivity.">钥匙只在本机使用。5 分钟无操作后自动锁定。</span>
+      </div>
+    </section>
+  </div>
+</main>
+<section id="inside" hidden>
+  <div class="bar">
+    <b data-zh="个人版" data-en="Personal">个人版</b>
+    <span role="status" id="state"></span>
+    <button id="lock" data-zh="立即锁定" data-en="Lock">立即锁定</button>
+  </div>
+</section>
+<script>'use strict';
+(() => {
+  if (top !== self) return;
+  const $ = id => document.getElementById(id);
+  const utf = new TextEncoder();
+  const decoder = new TextDecoder('utf-8', {fatal: true});
+  const toBytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  function toText(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let text = '';
+    for (let i = 0; i < bytes.length; i += 8192) {
+      text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    }
+    return btoa(text);
+  }
+  const hex = buffer => Array.from(new Uint8Array(buffer), x => x.toString(16).padStart(2, '0')).join('');
+  const cipher = (iv, aad) => ({name: 'AES-GCM', iv, additionalData: utf.encode(aad)});
+  const manifest = document.querySelector('meta[name="package"]').content;
+  const maxIdle = 300000;
+  const fallback = new Map();
+  const notices = {
+    zh: {
+      locked:'已锁定。', wrong:'解锁失败，请选择配套的钥匙文件。', verify:'正在验证钥匙…',
+      missing:'请用支持安全连接的浏览器打开此页。', loading:'正在载入工作区…',
+      network:'暂时无法加载，请检查网络并刷新后重试。', busy:'正在加密保存…',
+      saved:'已加密保存至本机', warning:'本机存储不可用，请导出方案留存',
+      ready:'仅本人使用 · 5 分钟无操作后锁定', start:'个人工作区', fail:'载入失败，请刷新后再试。'
+    },
+    en: {
+      locked:'Locked.', wrong:'Could not unlock. Choose the matching key file.', verify:'Checking your key…',
+      missing:'Open this page over HTTPS in a supported browser.', loading:'Opening your workspace…',
+      network:'Unable to load. Check your connection and refresh to try again.', busy:'Saving securely…',
+      saved:'Encrypted and saved on this device', warning:'Storage unavailable. Export your plans before leaving.',
+      ready:'Personal use · Locks after 5 minutes of inactivity', start:'Personal workspace', fail:'Unable to open. Please refresh and try again.'
+    }
+  };
+  let locale = 'zh', status = '', active = null, writes = Promise.resolve();
+  function message(id = '') {
+    status = id;
+    $('feedback').textContent = id ? notices[locale][id] : '';
+    $('feedback').classList.toggle('bad', ['wrong', 'fail', 'network', 'missing'].includes(id));
+  }
+  function translate(lang) {
+    locale = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    for (const node of document.querySelectorAll('[data-zh][data-en]')) node.textContent = node.dataset[lang];
+    $('secret').placeholder = $('secret').ariaLabel = lang === 'zh' ? '粘贴钥匙内容' : 'Paste key';
+    $('language').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
+    message(status);
+  }
+  $('language').onclick = () => translate(locale === 'zh' ? 'en' : 'zh');
+  translate('zh');
+
+  async function read(group, id, ctx) {
+    if (!/^[a-f0-9]{64}$/.test(id)) throw Error('Package');
+    const path = new URL('./p/' + id + '.bin', location.href);
+    const response = await fetch(path, {
+      signal: ctx.controller.signal, mode: 'same-origin', redirect: 'error',
+      credentials: 'omit', referrerPolicy: 'no-referrer'
+    });
+    if (!response.ok) throw Error('Network');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length < 28 || hex(await crypto.subtle.digest('SHA-256', bytes)) !== id) throw Error('Data');
+    return crypto.subtle.decrypt(
+      cipher(bytes.subarray(0, 12), 'personal-building/v1/' + group),
+      ctx.key, bytes.subarray(12));
+  }
+
+  function mode(loading) {
+    $('gate').setAttribute('aria-busy', String(loading));
+    $('key').disabled = $('enter').disabled = $('secret').disabled = loading;
+    $('wait').hidden = !loading;
+    $('cancel').hidden = !loading;
+  }
+  function close(id = 'locked') {
+    const old = active;
+    active = null;
+    window.privateDrafts = undefined;
+    if (old) {
+      clearTimeout(old.timeout);
+      clearTimeout(old.loading);
+      old.controller.abort();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      old.frame?.remove();
+      old.blobs.forEach(address => URL.revokeObjectURL(address));
+      old.blobs.clear();
+      old.packs.clear();
+      old.files.clear();
+      old.key = null;
+    }
+    $('secret').value = $('key').value = '';
+    $('inside').hidden = true;
+    $('gate').hidden = false;
+    $('manual').open = false;
+    $('state').textContent = '';
+    mode(false);
+    message(id);
+    if (old) $('key').focus({preventScroll:true});
+  }
+  const lock = () => close();
+  function monitor(ctx) {
+    ctx.deadline = Date.now() + maxIdle;
+    function inspect() {
+      if (ctx !== active) return;
+      const left = ctx.deadline - Date.now();
+      if (left <= 0) return lock();
+      ctx.timeout = setTimeout(inspect, left);
+    }
+    inspect();
+    const reset = event => {
+      if (ctx !== active || !event.isTrusted) return;
+      if (Date.now() >= ctx.deadline) return lock();
+      ctx.deadline = Date.now() + maxIdle;
+    };
+    for (const type of ['pointerdown','keydown','wheel','touchstart','input']) {
+      ctx.frame.contentDocument.addEventListener(type, reset, {capture:true, passive:true});
+    }
+  }
+  const mime = {webp:'image/webp', jpg:'image/jpeg', mp3:'audio/mpeg', glb:'model/gltf-binary'};
+  function load(ctx, group) {
+    if (ctx.packs.has(group)) return ctx.packs.get(group);
+    const {file, items} = ctx.groups[group];
+    const result = read(group, file, ctx).then(buffer => {
+      if (ctx !== active) throw Error('Closed');
+      let pos = 0;
+      for (const [name, size] of items) {
+        const value = new Uint8Array(buffer, pos, size);
+        if (name === 'app') ctx.markup = decoder.decode(value);
+        else if (name.endsWith('.glb')) ctx.model = value;
+        else {
+          const type = mime[name.split('.').pop()];
+          ctx.blobs.set(name, URL.createObjectURL(new Blob([value], {type})));
+        }
+        pos += size;
+      }
+      if (pos !== buffer.byteLength) throw Error('Incomplete');
+    }).catch(error => { ctx.packs.delete(group); throw error; });
+    ctx.packs.set(group, result);
+    return result;
+  }
+  async function openDrafts(ctx) {
+    const key = ctx.key;
+    const slot = 'andrew.building.local.1';
+    const aad = 'personal-building/drafts/v1';
+    const notify = id => {
+      if (ctx === active) $('state').textContent = notices[locale][id];
+    };
+    let drafts = {}, backup = fallback.get(slot), blocked = false;
+    if (!backup) try { backup = localStorage.getItem(slot); } catch { blocked = true; }
+    if (backup) {
+      try {
+        const [iv, record] = JSON.parse(backup);
+        const data = await crypto.subtle.decrypt(cipher(toBytes(iv), aad), key, toBytes(record));
+        drafts = JSON.parse(decoder.decode(data));
+        if (!drafts || typeof drafts !== 'object' || Array.isArray(drafts)) throw Error('Store');
+      } catch { drafts = {}; blocked = true; }
+    }
+    notify(blocked || fallback.has(slot) ? 'warning' : 'ready');
+    return {
+      read(area, id) { return active === ctx ? drafts[area]?.[id] ?? null : null; },
+      write(area, id, value) {
+        if (active !== ctx || !['court','discovery','movement'].includes(area) ||
+            !['current','saved','beforeClear'].includes(id)) return false;
+        (drafts[area] ??= {})[id] = value;
+        const plaintext = utf.encode(JSON.stringify(drafts));
+        notify('busy');
+        writes = writes.then(async () => {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const data = await crypto.subtle.encrypt(cipher(iv, aad), key, plaintext);
+          const record = JSON.stringify([toText(iv),toText(data)]);
+          try {
+            if (blocked) throw Error('Unavailable');
+            localStorage.setItem(slot, record);
+            fallback.delete(slot);
+            notify('saved');
+          } catch { fallback.set(slot, record); notify('warning'); }
+        }).catch(() => notify('warning'));
+        return !blocked;
+      }
+    };
+  }
+
+  async function unlock(text) {
+    if (active) return;
+    $('secret').value = $('key').value = '';
+    if (!globalThis.crypto?.subtle || !window.isSecureContext) return message('missing');
+    const ctx = active = {controller:new AbortController(), packs:new Map(), files:new Map(), blobs:new Map()};
+    mode(true);
+    message('verify');
+    $('wait').value = 5;
+    ctx.loading = setTimeout(() => { if (active === ctx) close('network'); }, 120000);
+    let stage = 'wrong';
+    try {
+      const bytes = toBytes(text.trim());
+      text = '';
+      if (bytes.length !== 32) throw Error('Invalid');
+      ctx.key = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt','encrypt']);
+      bytes.fill(0);
+      if (active !== ctx) return;
+      const data = await read('list', manifest, ctx);
+      if (active !== ctx) return;
+      stage = 'network';
+      const index = JSON.parse(decoder.decode(data));
+      if (index.v !== 1) throw Error('Version');
+      ctx.groups = index.groups;
+      for (const [group, section] of Object.entries(ctx.groups)) {
+        for (const [name] of section.items) ctx.files.set(name, group);
+      }
+      $('wait').value = 14;
+      message('loading');
+      await Promise.all(['app','small','voice','model'].map(async group => {
+        await load(ctx, group);
+        if (ctx === active) $('wait').value += 20;
+      }));
+      if (active !== ctx) return;
+      await writes;
+      const drafts = await openDrafts(ctx);
+      if (active !== ctx) return;
+      stage = 'fail';
+      window.privateDrafts = Object.freeze({
+        ...drafts, lock, active: () => active === ctx,
+        cached: name => active === ctx ? ctx.blobs.get(name) : undefined,
+        bytes(name) {
+          if (active !== ctx || ctx.files.get(name) !== 'model') throw Error('Unknown');
+          return ctx.model;
+        },
+        async picture(name) {
+          if (active !== ctx || !ctx.files.has(name)) throw Error('Unavailable');
+          await load(ctx, ctx.files.get(name));
+          if (ctx !== active || !ctx.blobs.has(name)) throw Error('Closed');
+          return ctx.blobs.get(name);
+        }
+      });
+      const frame = ctx.frame = document.createElement('iframe');
+      frame.title = notices[locale].start;
+      frame.referrerPolicy = 'no-referrer';
+      frame.addEventListener('load', () => {
+        if (active !== ctx || !frame.contentDocument?.body) return;
+        if (!frame.contentDocument.querySelector('#pDesk')) return close('fail');
+        clearTimeout(ctx.loading);
+        $('manual').open = false;
+        $('inside').hidden = false;
+        $('gate').hidden = true;
+        $('wait').value = 100;
+        mode(false);
+        monitor(ctx);
+      }, {once:true});
+      frame.srcdoc = ctx.markup;
+      ctx.markup = '';
+      $('inside').appendChild(frame);
+    } catch (err) {
+      if (active !== ctx) return;
+      if (stage === 'wrong' && ['TypeError','Network','Data'].some(s => err.name === s || err.message === s)) stage='network';
+      close(stage);
+    }
+  }
+  $('key').addEventListener('change', async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    e.target.value = '';
+    try {
+      if (f.size > 128) throw Error('Size');
+      await unlock(await f.text());
+    } catch { message('wrong'); }
+  });
+  $('access').onsubmit = e => { e.preventDefault(); unlock($('secret').value); };
+  $('lock').onclick = $('cancel').onclick = lock;
+  addEventListener('pagehide', () => { if (active) lock(); });
+  document.addEventListener('visibilitychange', () => {
+    if (active?.deadline && Date.now() >= active.deadline) lock();
+  });
+})();
+</script>
+</body></html>
