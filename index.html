@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MLTB0Bpr2CPaiCKs6LJIMqyGcPlUcxEx3+8mEZeNhP4=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-l6KCdreM15FBxxenfyUe2TA+KgFifaqhsRlLEcNkT7I=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NsEfn8Li81JS5DmeUplQSIokb+QnrLLAcBc2S41EXz4=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-Zq7CUBjG6eQ14Rk8blyEt2Ar1SPhT1ZrIK2IhKZ5xNY=' 'sha256-RRzDiAbcyjBwbhgg7Sq5VBokK2ZXWdDa7FfUDW/qjYg=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="package" content="39d4e30cf77604dea614d908795ae88f05117e2a7b87b8130916532401ab8914">
+<meta name="package" content="05c9981cdf2374b3d0c1c46d19f3836b7292f15ff72d4517279635f46a35c4b5">
 <title>Building · 个人工作区</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box}
@@ -324,7 +324,7 @@ iframe{width:100%;height:100%;display:block;border:none}
       ctx.frame.contentDocument.addEventListener(type, reset, {capture:true, passive:true});
     }
   }
-  const mime = {webp:'image/webp', jpg:'image/jpeg', mp3:'audio/mpeg', glb:'model/gltf-binary'};
+  const mime = {webp:'image/webp', jpg:'image/jpeg', mp3:'audio/mpeg', mp4:'video/mp4', glb:'model/gltf-binary'};
   function load(ctx, group) {
     if (ctx.packs.has(group)) return ctx.packs.get(group);
     const {file, items} = ctx.groups[group];
@@ -334,7 +334,7 @@ iframe{width:100%;height:100%;display:block;border:none}
       for (const [name, size] of items) {
         const value = new Uint8Array(buffer, pos, size);
         if (name === 'app') ctx.markup = decoder.decode(value);
-        else if (name.endsWith('.glb')) ctx.model = value;
+        else if (group === 'model' && name.endsWith('.glb')) ctx.model = value;
         else {
           const type = mime[name.split('.').pop()];
           ctx.blobs.set(name, URL.createObjectURL(new Blob([value], {type})));
