@@ -2,108 +2,519 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NsEfn8Li81JS5DmeUplQSIokb+QnrLLAcBc2S41EXz4=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-Zq7CUBjG6eQ14Rk8blyEt2Ar1SPhT1ZrIK2IhKZ5xNY=' 'sha256-RRzDiAbcyjBwbhgg7Sq5VBokK2ZXWdDa7FfUDW/qjYg=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SG2TSNnQhoX4/772N3VYSprUcEGinVxFnt4wRwv1ASE=' 'sha256-d5ld2lU6rZdPY5Dqdk22MA2MLuCRHw0U8bVHqtNV0vU=' 'sha256-Zq7CUBjG6eQ14Rk8blyEt2Ar1SPhT1ZrIK2IhKZ5xNY=' 'sha256-RRzDiAbcyjBwbhgg7Sq5VBokK2ZXWdDa7FfUDW/qjYg=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self' https://buuvsmcmwbfxcljdqnxz.supabase.co data: blob:; frame-src 'self' about:; img-src data: blob:; worker-src blob:; media-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="package" content="05c9981cdf2374b3d0c1c46d19f3836b7292f15ff72d4517279635f46a35c4b5">
 <title>Building · 个人工作区</title>
 <link rel="icon" href="data:,">
-<style>*{box-sizing:border-box}
-:root{font-family:Graphik,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-synthesis:none;color:#203953;background:#fff;-webkit-text-size-adjust:100%}
-body,h1,p,figure{margin:0}
-button,label,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button,input{font:inherit;color:inherit}
-button{border:1px solid #c9d6e4;background:white;border-radius:28px;min-height:44px;padding:8px 18px}
-button:hover,button:focus-visible{background:#f0f5fa}
-button:disabled{opacity:.65}
-button:focus-visible,summary:focus-visible,input:focus-visible,#unlock:focus-within{outline:3px solid #87a5c6;outline-offset:4px}
-[hidden]{display:none!important}
-#gate{max-width:1152px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(25px,env(safe-area-inset-top)) max(34px,env(safe-area-inset-right)) max(42px,env(safe-area-inset-bottom)) max(34px,env(safe-area-inset-left))}
-header,.wordmark,.privacy,#unlock,form,.bar,.note{display:flex;align-items:center}
-header{justify-content:space-between;padding-bottom:21px;border-bottom:1px solid #e0e7ef}
-.wordmark{font-size:26px;letter-spacing:-.04em;line-height:1.3;font-weight:600;gap:12px}
-.wordmark svg,#unlock svg,.privacy svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none;width:22px;height:22px}
-.wordmark svg{width:32px;height:32px;color:#5e82ab}
-#language{font-size:14px;min-width:63px}
-.page{flex:1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(38px,7vw,92px);padding:42px 0}
-figure{position:relative;isolation:isolate;background:#eef5fb;border-radius:28px;overflow:hidden;aspect-ratio:1.01;display:grid;place-items:center}
-figure svg{display:block;max-width:100%;width:100%;height:100%;position:absolute;inset:0}
-.access{max-width:397px;width:100%}
-.note{font-size:12px;line-height:1.5;letter-spacing:.18em;font-weight:600;color:#51739a;gap:9px}
-.dot{width:7px;height:7px;background:#5e82ab;border-radius:100%}
-h1{font-size:clamp(32px,4.2vw,46px);letter-spacing:-.025em;line-height:1.26;font-weight:600;margin:14px 0 15px}
-p,summary,#feedback,.privacy{line-height:1.65}
-p{font-size:18px;color:#52677c;max-width:20em}
-#unlock{position:relative;border-radius:35px;background:#446b97;color:#fff;overflow:hidden;padding:16px 22px;gap:12px;margin:30px 0 12px;font-size:17px;font-weight:500;line-height:24px;min-height:56px}
-#unlock:hover{background:#365c89}
-#migration p{font-size:16px}
-#migration:not([hidden]) + #unlock{margin-top:16px}
-#skip{width:100%;font-size:15px;margin:6px 0}
-#unlock .arrow{margin-left:auto}
-#key{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:pointer}
-[aria-busy=true] #unlock{opacity:.68;cursor:wait}
-summary{font-size:15px;color:#365b82;padding:10px 4px;min-height:44px}
-form{gap:8px;max-width:100%;padding:0 0 4px}
-#secret{border-radius:12px;background:white;padding:11px 13px;min-width:0;flex:1;font-size:16px;border:1px solid #bac9dc;min-height:46px}
-#enter{border-radius:12px;min-height:46px}
-.status{min-height:44px;display:grid;grid-template-columns:1fr auto;align-items:center}
-#feedback{font-size:15px;color:#496380}
-#feedback.bad{color:#954a2e}
-#cancel{border:0;background:transparent;text-decoration:underline;font-size:14px;padding:4px 7px}
-progress{width:100%;height:5px;grid-column:1/-1;accent-color:#5e82ab}
-.privacy{padding-top:17px;border-top:1px solid #dce4ee;gap:9px;align-items:flex-start;color:#586d81;font-size:14px}
-.privacy svg{width:17px;height:17px;margin-top:3px}
-#inside{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:white}
-.bar{padding:max(5px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) 5px max(13px,env(safe-area-inset-left));gap:12px;color:white;background:#29496d;font-size:14px}
+<style>:root {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  background: #f4f7fb;
+  color: #192f49;
+  --blue: #284f7b;
+  --muted: #536d86;
+  --line: #d7e2ee;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0 max(28px, env(safe-area-inset-right)) max(25px, env(safe-area-inset-bottom))
+    max(28px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+main {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+}
+header,
+.brand,
+.private,
+button,
+#resume,
+.hint {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  min-height: 96px;
+  padding-top: env(safe-area-inset-top);
+}
+svg {
+  flex: none;
+}
+header svg,
+button svg,
+#resume svg,
+.hint svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 22px;
+  height: 22px;
+}
+.brand {
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+.brand svg {
+  width: 33px;
+  height: 33px;
+  color: #345e8b;
+}
+.private {
+  border-radius: 30px;
+  padding: 8px 15px;
+  gap: 7px;
+  border: 1px solid var(--line);
+  color: #3e5874;
+  background: #ffffffad;
+  font-size: 14px;
+  font-weight: 550;
+}
+.private svg,
+.hint svg {
+  width: 18px;
+  height: 18px;
+}
+main {
+  border-radius: 26px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  background: #fff;
+  box-shadow: 0 16px 44px #20395909;
+  border: 1px solid var(--line);
+  margin: auto auto max(6vh, 36px);
+}
+aside {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(158deg, #ebf4fe, #d9e7f6);
+}
+figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+}
+figure svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+section {
+  width: 100%;
+  padding: clamp(34px, 4.5vw, 64px) clamp(38px, 5vw, 70px) clamp(30px, 3.5vw, 46px);
+  align-self: center;
+}
+.progress {
+  display: flex;
+  gap: 6px;
+  width: 80px;
+  margin-bottom: 24px;
+}
+.progress i {
+  flex: 1;
+  height: 4px;
+  border-radius: 6px;
+  background: #3f7099;
+}
+.progress.step i + i {
+  background: #dbe7f2;
+}
+h1 {
+  font-size: clamp(27px, 2.5vw, 34px);
+  margin: 0;
+  font-weight: 640;
+  line-height: 1.3;
+}
+p {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 11px 0 26px;
+  text-wrap: pretty;
+}
+label {
+  display: block;
+  line-height: 1.5;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 550;
+  color: #294867;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+input {
+  height: 54px;
+  border: 1px solid #c9d7e6;
+  background: #fbfcfe;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 17px;
+  line-height: 1.4;
+  width: 100%;
+  min-width: 0;
+}
+input::placeholder {
+  color: #718397;
+  font-size: 16px;
+}
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #71a2cb;
+  outline-offset: 3px;
+}
+.password {
+  position: relative;
+}
+.password input {
+  padding-right: 60px;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  min-height: 46px;
+  justify-content: center;
+}
+#show {
+  position: absolute;
+  right: 1px;
+  inset-block: 1px;
+  width: 52px;
+  color: #426384;
+  border-radius: 12px;
+}
+#show[aria-pressed='false'] .slash {
+  display: none;
+}
+.main {
+  width: 100%;
+  border-radius: 13px;
+  background: var(--blue);
+  color: white;
+  font-weight: 550;
+  gap: 12px;
+  min-height: 56px;
+  margin-top: 26px;
+  font-size: 18px;
+}
+.main:hover {
+  background: #1d426b;
+}
+main.waiting {
+  margin-block: auto;
+}
+#resume {
+  justify-content: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+#resume:focus-visible {
+  outline: 3px solid #71a2cb;
+  outline-offset: 3px;
+}
+.hint {
+  color: #5c7084;
+  font-size: 14px;
+  gap: 9px;
+  padding-top: 22px;
+  margin-top: 26px;
+  border-top: 1px solid #e2e9f0;
+}
+.error {
+  font-size: 15px;
+  line-height: 1.6;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fff4eb;
+  color: #8d3c19;
+  margin-top: 13px;
+}
+form {
+  margin: 0;
+}
+.back button {
+  font-size: 15px;
+  color: var(--blue);
+  margin: 4px auto 0;
+}
+.back + .hint {
+  margin-top: 8px;
+}
+#code {
+  font-size: 29px;
+  font-weight: 550;
+  letter-spacing: 0.39em;
+  padding-left: calc(16px + 0.39em);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  height: 68px;
+}
+#code::placeholder {
+  font-size: 29px;
+  color: #8298ae;
+}
+.qr {
+  text-align: center;
+  margin: 6px auto 16px;
+}
+.qr img {
+  width: min(208px, 100%);
+  height: auto;
+  display: block;
+  margin: 0 auto 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  image-rendering: pixelated;
+}
+.qr span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.setup,
+.pair {
+  margin: auto;
+}
+:is(.setup, .pair) section {
+  padding-block: 28px;
+}
+:is(.setup, .pair) label {
+  margin-top: 12px;
+}
+:is(.setup, .pair) p {
+  margin-bottom: 14px;
+}
+:is(.setup, .pair) .progress {
+  margin-bottom: 14px;
+}
+@media (min-width: 761px) and (min-height: 950px) {
+  main {
+    margin-block: auto;
+  }
+  body {
+    padding-bottom: 95px;
+  }
+}
+@media (max-width: 1000px) {
+  main {
+    grid-template-columns: 40% 60%;
+    margin-block: auto;
+  }
+  section {
+    padding: 32px;
+  }
+  header {
+    min-height: 80px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    padding-inline: max(15px, env(safe-area-inset-left)) max(15px, env(safe-area-inset-right));
+    padding-bottom: 20px;
+  }
+  header,
+  main {
+    width: min(100%, 520px);
+  }
+  header {
+    min-height: 72px;
+    padding-inline: 3px;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 29px;
+    height: 29px;
+  }
+  .private {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  main {
+    display: block;
+    border-radius: 21px;
+    margin: 0 auto auto;
+  }
+  aside {
+    min-height: 140px;
+    height: clamp(140px, 24dvh, 210px);
+    background: radial-gradient(#f0f7ff, #dce9f7);
+  }
+  figure svg {
+    width: auto;
+    height: 100%;
+  }
+  section,
+  :is(.setup, .pair) section {
+    padding: 24px 21px 22px;
+  }
+  .progress {
+    margin-bottom: 17px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  p {
+    font-size: 16px;
+    margin: 8px 0 20px;
+  }
+  .hint {
+    font-size: 13px;
+    margin-top: 22px;
+    padding-top: 17px;
+    gap: 6px;
+  }
+  label {
+    margin-top: 14px;
+    margin-bottom: 7px;
+  }
+  input {
+    height: 51px;
+  }
+  .main {
+    margin-top: 20px;
+    min-height: 52px;
+    font-size: 17px;
+  }
+  :is(.setup, .pair) aside {
+    display: none;
+  }
+  .qr img {
+    width: 180px;
+  }
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  aside {
+    min-height: 74px;
+    height: 15vh;
+  }
+  header {
+    min-height: 60px;
+  }
+  section {
+    padding: 17px;
+  }
+  .progress {
+    margin-bottom: 12px;
+  }
+}
+@media (max-height: 560px) and (min-width: 560px) {
+  aside {
+    display: none;
+  }
+  main {
+    display: block;
+    max-width: 600px;
+  }
+  header {
+    min-height: 60px;
+    max-width: 600px;
+  }
+  section {
+    padding: 21px 30px;
+  }
+  body {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  main {
+    margin-block: auto;
+  }
+  .progress {
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  p {
+    font-size: 16px;
+    margin: 6px 0 13px;
+  }
+  label {
+    margin: 10px 0 5px;
+  }
+  input {
+    height: 47px;
+  }
+  .main {
+    min-height: 48px;
+    margin-top: 16px;
+  }
+  .hint {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .hint {
+    font-size: 12px;
+  }
+  .hint svg {
+    width: 15px;
+  }
+  section {
+    padding-inline: 16px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+}
+button.private{min-height:42px;min-width:58px;cursor:pointer}
+#feedback{margin-top:14px;line-height:1.6;color:#375b81;font-size:15px}
+#feedback:empty{display:none}
+#feedback.error{color:#8d3c19}
+#gate[aria-busy=true] button[type=submit]{opacity:.6;cursor:progress}
+#wait{width:100%;accent-color:#2f597d}
+#inside{position:fixed;inset:0;display:grid;padding:0;grid-template-rows:auto minmax(0,1fr);background:#fff}
+#inside iframe{width:100%;height:100%;display:block;border:0}
+.bar{padding:max(5px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) 5px max(13px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;color:white;background:#29496d;font-size:14px}
 .bar b{flex:none;font-weight:500}
 #state{color:#e0eafa;flex:1;font-size:13px}
-#lock{min-height:38px;font-size:14px;padding:6px 15px;border-color:#d9e8f6;background:transparent;flex:none}
+#lock{min-height:40px;font-size:14px;padding:6px 15px;border:1px solid #d9e8f6;background:transparent;border-radius:20px;color:white;flex:none}
 #lock:hover{background:#385879}
-iframe{width:100%;height:100%;display:block;border:none}
-@media(max-width:899px){.page{gap:30px;grid-template-columns:1fr 1fr}h1{font-size:35px}p{font-size:17px}}
-@media(max-width:710px){
- #gate{max-width:525px;padding:max(14px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
- header{padding:0;border:none}
- .wordmark{font-size:22px;gap:8px}
- .wordmark svg{width:28px;height:28px}
- #language{min-width:56px;padding-inline:13px}
- .page{display:flex;flex-direction:column;justify-content:center;gap:25px;padding:20px 0}
- figure{width:100%;border-radius:19px;aspect-ratio:auto;height:clamp(160px,30vh,300px);height:clamp(160px,30dvh,300px)}
- figure svg{width:100%;position:static}
- .access{max-width:100%}
- .note{font-size:11px}
- h1{margin:9px 0 12px;font-size:32px}
- p{font-size:17px;max-width:none}
- #unlock{margin:22px 0 5px}
- .status{min-height:30px}
- .privacy{padding-top:13px}
- .bar{gap:8px;font-size:13px}
- #state{font-size:12px}
- #lock{padding-inline:12px}
-}
-@media(max-height:560px) and (min-width:560px){
- #gate{max-width:1000px;padding:9px 22px}
- header{padding:0;border:0}
- .page{display:grid;grid-template-columns:.85fr 1fr;gap:22px;padding:14px 0}
- .note{display:none}
- h1{font-size:27px;margin:0 0 8px}
- p{font-size:16px}
- #unlock{margin:12px 0 0;padding:11px 16px;min-height:46px}
- .privacy{padding-top:9px}
- .status{min-height:20px}
- figure{width:100%;height:min(71vh,320px);aspect-ratio:auto}
-}
+@media(max-width:540px){.bar{gap:8px}#state{font-size:12px}#lock{padding-inline:10px}}
+@media(max-height:660px) and (min-width:761px){header{min-height:64px}section{padding-block:23px}main{margin-block:auto}label{margin-top:12px}.hint{margin-top:17px;padding-top:14px}}
 </style>
 </head>
 <body>
+<header id="mast">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 10l14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>Building</div>
+  <button id="language" type="button" class="private">EN</button>
+</header>
 <main id="gate" aria-busy="false">
-  <header>
-    <div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 10l14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>Building</div>
-    <button id="language" data-zh="EN" data-en="中文">EN</button>
-  </header>
-  <div class="page">
-    <figure aria-hidden="true">
+  <aside><figure aria-hidden="true">
       <svg viewBox="0 0 520 520" width="520" height="520" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="grid" x="0" y="0" width="52" height="26" patternUnits="userSpaceOnUse">
@@ -147,59 +558,328 @@ iframe{width:100%;height:100%;display:block;border:none}
           </g>
         </g>
       </svg>
-    </figure>
-    <section class="access">
-      <div class="note"><span class="dot"></span>PERSONAL ACCESS</div>
-      <div id="intro">
-        <h1 data-zh="个人工作区" data-en="Your workspace">个人工作区</h1>
-        <p data-zh="用钥匙文件打开导览和空间布置。" data-en="Choose your key file to open the building guide and arrange the rooms.">用钥匙文件打开导览和空间布置。</p>
+    </figure></aside>
+  <section>
+    <div class="progress step" id="progress"><i></i><i></i></div>
+    <form id="account" method="post" autocomplete="off">
+      <h1 data-en="Personal workspace">登录个人工作区</h1>
+      <p data-en="Sign in with your email, then confirm in Microsoft Authenticator.">输入邮箱和密码，下一步用微软验证器确认。</p>
+      <label for="email" data-en="Email">账号邮箱</label>
+      <input id="email" type="email" maxlength="254" enterkeyhint="next" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="请输入登录邮箱" required>
+      <label for="password" data-en="Password">密码</label>
+      <div class="password">
+        <input id="password" type="password" enterkeyhint="go" maxlength="256" autocomplete="off" placeholder="请输入密码" required>
+        <button type="button" id="show" aria-label="显示密码" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6.5 10-6.5 10 6.5 10 6.5-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg>
+        </button>
       </div>
-      <div id="migration" hidden>
-        <h1 data-zh="迁移本机方案" data-en="Transfer local plans">迁移本机方案</h1>
-        <p data-zh="新钥匙已验证。请再选一次旧钥匙，把这台设备上的方案改用新钥匙保存。跳过会保留旧记录，新方案将分开保存。" data-en="Your new key works. Choose the previous key once to re-encrypt plans on this device. If you skip, old records stay here and new plans are saved separately."></p>
-      </div>
-      <label id="unlock">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 14.1A6.3 6.3 0 1 0 10 8.5L2.7 16v5.3H8v-3h3v-2.5l1.9-1.9a6 6 0 0 0 2.7.2Z"/><circle cx="16.7" cy="7.1" r="1.5"/></svg>
-        <span id="choose" data-zh="选择钥匙文件" data-en="Choose key file">选择钥匙文件</span>
-        <span id="transfer" hidden data-zh="选择旧钥匙并迁移" data-en="Choose previous key">选择旧钥匙并迁移</span>
-        <input id="key" type="file" accept=".txt,text/plain">
-        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
-      </label>
-      <details id="manual">
-        <summary data-zh="也可以粘贴钥匙内容" data-en="Or paste your key">也可以粘贴钥匙内容</summary>
-        <form id="access" autocomplete="off">
-          <input id="secret" type="password" aria-label="粘贴钥匙内容" autocapitalize="none" autocomplete="off" autocorrect="off" maxlength="88" spellcheck="false">
-          <button id="enter" type="submit" data-zh="解锁" data-en="Unlock">解锁</button>
-        </form>
-      </details>
-      <button id="skip" hidden type="button" data-zh="跳过，另存新方案" data-en="Skip and start fresh">跳过，另存新方案</button>
-      <div class="status">
-        <progress id="wait" max="100" value="0" hidden></progress>
-        <span id="feedback" role="status" aria-live="polite"></span>
-        <button id="cancel" hidden data-zh="取消" data-en="Cancel">取消</button>
-      </div>
-      <noscript>请用启用了 JavaScript 的浏览器打开。</noscript>
-      <div class="privacy">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-        <span data-zh="钥匙只在本机使用。5 分钟无操作后自动锁定。" data-en="Your key stays on this device. Locks after 5 minutes of inactivity.">钥匙只在本机使用。5 分钟无操作后自动锁定。</span>
-      </div>
-    </section>
-  </div>
+      <button type="submit" class="main"><span data-en="Continue">下一步</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </form>
+    <div id="second" hidden>
+      <h1 data-en="Verification code">输入动态码</h1>
+      <p data-en="Enter the 6-digit code for Building Web from Microsoft Authenticator.">打开手机上的 Microsoft Authenticator，输入「Building Web」当前的 6 位动态码。</p>
+      <form id="otp" method="post" autocomplete="off">
+        <label for="code" data-en="Authenticator code">验证器动态码</label>
+        <input id="code" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="one-time-code" enterkeyhint="go" placeholder="······" required>
+        <button type="submit" class="main"><span data-en="Verify and open">验证并进入</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </form>
+      <div class="back"><button id="return" type="button" data-en="Back to sign in">返回账号登录</button></div>
+    </div>
+    <div id="opening" hidden>
+      <h1 data-en="Opening Building">正在打开个人工作区</h1>
+      <p data-en="Loading your private guide and local layouts.">正在读取导览和这台设备保存的布置。</p>
+      <progress id="wait" max="100" value="5"></progress>
+      <div class="back"><button id="cancel" data-en="Cancel">取消</button></div>
+    </div>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 5.5 12 2l8.2 3.5v6.1c0 5-3.7 8.1-8.2 10.4-4.5-2.3-8.2-5.4-8.2-10.4Z"/><path d="m8.5 12 2.2 2.2 4.9-5"/></svg><span data-en="Only use while parked. Locks after 5 minutes of inactivity.">请在停车后操作 · 5 分钟无操作自动锁定</span></div>
+    <noscript>请启用 JavaScript 后再登录。</noscript>
+  </section>
 </main>
 <section id="inside" hidden>
-  <div class="bar">
-    <b data-zh="个人版" data-en="Personal">个人版</b>
-    <span role="status" id="state"></span>
-    <button id="lock" data-zh="立即锁定" data-en="Lock">立即锁定</button>
-  </div>
+  <div class="bar"><b data-en="Personal">个人版</b><span role="status" id="state"></span><button id="lock" data-en="Lock">立即锁定</button></div>
 </section>
 <script>'use strict';
-(() => {
-  if (top !== self) return;
-  const $ = id => document.getElementById(id);
-  const utf = new TextEncoder();
-  const decoder = new TextDecoder('utf-8', {fatal: true});
-  const toBytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+(()=>{
+if(top!==self)return;
+const config=Object.freeze({"project":"buuvsmcmwbfxcljdqnxz","client":"sb_publishable_oRu_aJlbDofC5U4w1b1b0w_Q9ypwpEp","fingerprint":"4edd91dc9b727c266203aba91ae9525983a940f07c69a532e5147ba67910ccc4","sealed":"eK6lF/6Y+fWOebVNzvZCwUe8NQIqtTa02Vpj0HKngXi5MFItNJLWr0E7irOQFgLEVMFJerTb0wD9Es/0+A7maR2HHMue42/5F+KPs9Xil79SZNxgOJBB4BWMKoDxEaopu8tjFw683F7eDDBkJZZzBnJXX3awVKlgXWVU12zQXluNcbRqvsqFnXAtb6qu48EV2ZLylSPv43HHJ4ySuGXbrSYmBPnH7+N4VLmLgcxCRb4cVniRgkbf6s6vBmxCqBfa1OXPXzJsiTqIzs0syPGksvvKEgMX2m09Xjxd7dZbQgqFVq8F4sHsSAvW9mqyWt1CHpUIGYVBxziw8ur9sT86F0C7Z0Sj3gsLWCgozhpLBSLIsK3J7vNTe4NfNQdcVXrmDQ4AVNQnUDIteUtd3MTJ1a/uMGEEDb9URMF9W9IZdE9N7iYdphnUnDxNM3Ws1BBswg3OgJSw+1Sfp+5hGU9hSZ+jXiVaSzoQGvCkBTh8FgakN7XbygtLGxn3FlvS/BQy"});
+// The service validates both factors. No credentials or browser sessions are persisted.
+const bytes = new TextEncoder();
+const random = n => crypto.getRandomValues(new Uint8Array(n));
+const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a)));
+const from64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+const digest = async data => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), b => b.toString(16).padStart(2, '0')).join('');
+const rsa = {name:'RSA-OAEP', hash:'SHA-256'};
+const guid = s => /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(s);
+const rpc = '/rest/v1/rpc/building_access_v1';
+const authPath = '/auth/v1/';
+const isClient = v => typeof v === 'string' && /^sb_publishable_[A-Za-z0-9_-]{16,150}$/.test(v);
+const isProject = v => typeof v === 'string' && /^[a-z]{1}[a-z0-9]{19}$/.test(v);
+function fail(message) { throw new Error(message); }
+class Problem extends Error {
+  constructor(status, code) { super('service'); this.status = status; this.code = code; }
+}
+// Some Auth gateways still use a numeric "code" and a legacy message. Never
+// pass the message (it can include account data) to UI, storage or logs.
+function serviceCode(response, reply) {
+  const code=reply?.error_code || response.headers.get('x-sb-error-code') || reply?.code;
+  if(typeof code==='string' && !/^\d+$/.test(code))return code;
+  const message=reply?.msg || reply?.message || reply?.error_description;
+  if(typeof message!=='string')return '';
+  if(/^invalid login credentials\b/i.test(message))return 'invalid_credentials';
+  if(/^email not confirmed\b/i.test(message))return 'email_not_confirmed';
+  if(/^email logins? (?:are |is )?disabled\b/i.test(message))return 'email_provider_disabled';
+  if(/totp.*enroll.*(?:disabled|not enabled)/i.test(message))return 'mfa_totp_enroll_not_enabled';
+  if(/totp.*verif.*(?:disabled|not enabled)/i.test(message))return 'mfa_totp_verify_not_enabled';
+  if(/factor.*friendly name.*already exists/i.test(message))return 'mfa_factor_name_conflict';
+  return '';
+}
+async function call(config, path, token, value = {}, signal) {
+  if (!isProject(config.project) || !isClient(config.client)) fail('project');
+  const origin = 'https://' + config.project + '.supabase.co';
+  const head = {'apikey':config.client, 'Accept':'application/json'};
+  if(path.startsWith(authPath))head['X-Supabase-Api-Version']='2024-01-01';
+  if (token) head.Authorization = 'Bearer ' + token;
+  const get = value === null;
+  if (!get) head['Content-Type'] = 'application/json';
+  const ctl = new AbortController();
+  const stop = () => ctl.abort();
+  if (signal?.aborted) fail('cancelled');
+  signal?.addEventListener('abort', stop, {once:true});
+  const timer = setTimeout(stop, 18000);
+  try {
+    const r = await fetch(origin + path, {
+      method:get?'GET':'POST', credentials:'omit', cache:'no-store', redirect:'error',
+      referrerPolicy:'no-referrer', mode:'cors', headers:head, signal:ctl.signal,
+      body:get ? undefined : JSON.stringify(value)
+    });
+    const reply = r.status === 204 ? null : await r.json().catch(() => null);
+    if (!r.ok) throw new Problem(r.status, serviceCode(r,reply));
+    return reply;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', stop);
+  }
+}
+async function discard(config, token) {
+  if (token) await call(config, authPath+'logout?scope=local', token).catch(()=>{});
+}
+async function wrappingKey(password, salt, usage) {
+  const seed = bytes.encode(password);
+  try {
+    const input = await crypto.subtle.importKey('raw', seed, 'PBKDF2', false, ['deriveKey']);
+    return await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},input,
+      {name:'AES-GCM',length:256}, false, [usage]);
+  } finally { seed.fill(0); }
+}
+function binding(project, spki) {
+  return bytes.encode('andrew-building/managed/v1/' + project + '/' + spki);
+}
+async function recover(envelope, password, config) {
+  if (envelope?.v !== 1 || !['spki','iv','data','salt'].every(k => typeof envelope[k]==='string'
+      && envelope[k].length<=5000 && /^[A-Za-z0-9+/]+=*$/.test(envelope[k]))) fail('identity');
+  const iv=from64(envelope.iv), salt=from64(envelope.salt), pub=from64(envelope.spki);
+  if (iv.length!==12 || salt.length!==32 || (config.fingerprint && await digest(pub)!==config.fingerprint)) fail('identity');
+  try {
+    const wrap = await wrappingKey(password, salt, 'unwrapKey');
+    return await crypto.subtle.unwrapKey('pkcs8',from64(envelope.data),wrap,
+      {name:'AES-GCM',iv,additionalData:binding(config.project,envelope.spki)},rsa,false,['decrypt','unwrapKey']);
+  } catch { fail('identity'); }
+}
+function createSession(config) {
+  let access='', ticket='', password='', owner='', factor='', expiry=0, closed=false;
+  const controller=new AbortController();
+  const assertLive=()=>{if(closed || Date.now()>expiry)fail('expired');};
+  const send=(path,token,value)=>call(config,path,token,value,controller.signal);
+  const selectFactor=user=>{
+    if(user?.id!==owner || !owner || user.is_anonymous)fail('identity');
+    const factors=(user.factors || []).filter(f=>f.status==='verified' && f.factor_type==='totp');
+    const matches=factors.filter(f=>f.friendly_name==='Building Web');
+    factor=(matches.length===1?matches[0]:(factors.length===1?factors[0]:null))?.id || '';
+    if(factors.length && !guid(factor))fail('ambiguous');
+    return !!factor;
+  };
+  const finish=()=>{
+    closed=true;
+    controller.abort();
+    const prior=access || ticket;
+    access=ticket=password=owner=factor='';
+    return discard(config,prior);
+  };
+  return {
+    finish, assertLive,
+    async begin(email,pwd,{requireExistingFactor=false}={}) {
+      if (closed || !window.isSecureContext || !crypto.subtle) fail('browser');
+      expiry=Date.now()+10*60*1000;
+      const result=await send(authPath+'token?grant_type=password','',{email,password:pwd});
+      if (!result?.access_token || !guid(result.user?.id) || result.user?.is_anonymous) fail('login');
+      ticket=result.access_token;
+      password=pwd; owner=result.user.id;
+      assertLive();
+      const found=selectFactor(result.user);
+      if(found || !requireExistingFactor)return found;
+      // Password responses can omit the factors. Read the same user's
+      // current record once, without creating or changing any enrollment.
+      const user=await send(authPath+'user',ticket,null);
+      assertLive();
+      return selectFactor(user);
+    },
+    async verify(code) {
+      assertLive();
+      if(!ticket || !guid(factor) || !/^\d{6}$/.test(code))fail('code');
+      const path=authPath+'factors/'+factor+'/';
+      const challenge=await send(path+'challenge',ticket,{});
+      if(!guid(challenge?.id))fail('code');
+      const verified=await send(path+'verify',ticket,{challenge_id:challenge.id,code});
+      assertLive();
+      if(!verified?.access_token)fail('code');
+      access=verified.access_token;
+      const user=await send(authPath+'user',access,null);
+      if(user.id!==owner || !user.factors?.some(f=>f.id===factor && f.status==='verified' && f.factor_type==='totp'))fail('identity');
+    },
+    async open() {
+      assertLive();
+      if (!access) fail('code');
+      const env=await send(rpc,access,{});
+      const key=await recover(env,password,config);
+      assertLive();
+      return {key,env};
+    }
+  };
+}
+const $=id=>document.getElementById(id);
+const notices={
+  zh: {
+    start:'个人工作区',ready:'仅本人使用 · 5 分钟无操作后锁定',locked:'已锁定。',busy:'正在加密保存…',
+    saved:'已加密保存至本机',warning:'本机存储不可用或有旧方案，请先导出新方案。',
+    login:'请核对账号邮箱和密码。',code:'动态码有误或已过期，请等待下一组 6 位数字。',
+    expired:'验证已超时，请重新登录。',limited:'尝试过于频繁，请稍后再试。',
+    network:'暂时无法加载，请检查网络后重试。',identity:'无法确认本人权限，请检查账号和验证器。',
+    browser:'请使用支持安全连接的新版浏览器。',verifying:'正在验证…'
+  },
+  en: {
+    start:'Personal workspace',ready:'Private · Locks after 5 minutes of inactivity',locked:'Locked.',busy:'Saving…',
+    saved:'Saved on this device',warning:'Storage unavailable or an older plan exists. Export new plans.',
+    login:'Check your email and password.',code:'Invalid or expired code. Please use the next six digits.',
+    expired:'Verification timed out. Sign in again.',limited:'Too many attempts. Please try again later.',
+    network:'Could not load. Check your connection and try again.',identity:'Check your account and authenticator.',
+    browser:'Please use an updated browser with HTTPS support.',verifying:'Verifying…'
+  }
+};
+let locale='zh', currentMessage='', phase='account', session=null, timeout, deadline=0, requestId=0;
+function message(id='') {
+  currentMessage=id;
+  $('feedback').textContent=notices[locale][id]||'';
+  $('feedback').classList.toggle('error',!!id&&!['locked','verifying'].includes(id));
+}
+function reveal(show=false) {
+  $('password').type=show?'text':'password';
+  $('show').setAttribute('aria-pressed',String(show));
+  $('show').setAttribute('aria-label',locale==='zh'?(show?'隐藏密码':'显示密码'):(show?'Hide password':'Show password'));
+}
+$('show').onclick=()=>reveal($('password').type==='password');
+function translate(lang) {
+  locale=lang; document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
+  for(const node of document.querySelectorAll('[data-en]')){
+    if(!node.dataset.zh)node.dataset.zh=node.textContent;
+    node.textContent=node.dataset[lang];
+  }
+  $('email').placeholder=lang==='zh'?'请输入登录邮箱':'Your email address';
+  $('password').placeholder=lang==='zh'?'请输入密码':'Password';
+  $('language').textContent=lang==='zh'?'EN':'中文';
+  $('language').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');
+  reveal();message(currentMessage);
+}
+$('language').onclick=()=>translate(locale==='zh'?'en':'zh');
+function stage(id) {
+  phase=id;
+  for(const part of ['account','second','opening']) $(part).hidden=part!==id;
+  $('progress').classList.toggle('step',id==='account');
+}
+function busy(value) {
+  $('gate').setAttribute('aria-busy',String(value));
+  document.querySelectorAll('#gate input, #gate button[type=submit], #show').forEach(n=>n.disabled=value);
+}
+function reset(info='') {
+  ++requestId;
+  clearTimeout(timeout);deadline=0;
+  session?.finish();session=null;
+  $('account').reset();$('otp').reset();reveal();
+  stage('account');busy(false);message(info);
+}
+function expired(){
+  if(!deadline || Date.now()<deadline)return false;
+  reset('expired');
+  return true;
+}
+function arm(ms) {
+  clearTimeout(timeout);
+  deadline=Date.now()+ms;
+  timeout=setTimeout(expired,ms);
+}
+$('account').addEventListener('input',()=>arm(300000));
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)reveal();
+  else expired();
+});
+function explain(error, which) {
+  if(error?.status===429)return 'limited';
+  if(error?.message==='ambiguous')return 'identity';
+  if(['expired','identity','browser','code','login'].includes(error?.message))return error.message;
+  if(error instanceof Problem && error.status>=400 && error.status<500)return which;
+  return 'network';
+}
+$('return').onclick=()=>reset();
+$('account').onsubmit=async e=>{
+  e.preventDefault();
+  if(phase!=='account'||session||active||expired())return;
+  const id=++requestId;
+  const s=session=createSession(config);
+  busy(true);message('verifying');reveal();
+  try {
+    const verify=s.begin($('email').value.trim(),$('password').value,{requireExistingFactor:true});
+    $('password').value='';$('email').value='';
+    const enrolled=await verify;
+    if(id!==requestId||expired())return;
+    if(!enrolled)return reset('identity');
+    stage('second');message();busy(false);
+    arm(120000);
+    $('code').focus({preventScroll:true});
+  } catch(e) { if(id===requestId)reset(explain(e,'login')); }
+};
+$('code').oninput=()=>{$('code').value=$('code').value.replace(/[^0-9]/g,'').slice(0,6);};
+$('otp').onsubmit=async e=>{
+  e.preventDefault();
+  if(phase!=='second'||!session||$('code').disabled||active||expired())return;
+  const id=requestId, s=session;
+  let reason='code';
+  busy(true);message('verifying');
+  try {
+    const verify=s.verify($('code').value);$('code').value='';
+    await verify;
+    reason='identity';
+    const {key}=await s.open();
+    if(id!==requestId||expired())return;
+    const siteKey=await crypto.subtle.unwrapKey('raw',from64(config.sealed),key,
+      {name:'RSA-OAEP',label:bytes.encode('andrew-building/site/v1/'+config.project+'/'+config.fingerprint)},
+      'AES-GCM',false,['decrypt','encrypt']);
+    if(id!==requestId||expired())return;
+    clearTimeout(timeout);deadline=0;
+    session=null;s.finish();
+    await launch(siteKey);
+  } catch(e) {
+    if(id!==requestId)return;
+    const note=explain(e,reason);
+    if(note==='code'){
+      busy(false);message('code');$('code').focus({preventScroll:true});
+    }else reset(note);
+  }
+};
+translate('zh');
+// Compatible with the encrypted Pages media and existing on-device plans.
+const decoder = new TextDecoder('utf-8', {fatal:true});
+const toBytes=from64, utf=bytes;
+let active=null,writes=Promise.resolve();
   function toText(buffer) {
     const bytes = new Uint8Array(buffer);
     let text = '';
@@ -217,43 +897,6 @@ iframe{width:100%;height:100%;display:block;border:none}
   const previousSlot = 'andrew.building.local.1';
   const draftAAD = 'personal-building/drafts/v1';
   const fallback = new Map();
-  const notices = {
-    zh: {
-      locked:'已锁定。', wrong:'解锁失败，请选择配套的钥匙文件。', verify:'正在验证钥匙…',
-      previous:'旧钥匙与本机方案不匹配，请重新选择。', transferring:'正在迁移本机方案…',
-      retry:'本机方案未能迁移，原记录已保留。请刷新后重试。',
-      missing:'请用支持安全连接的浏览器打开此页。', loading:'正在载入工作区…',
-      network:'暂时无法加载，请检查网络并刷新后重试。', busy:'正在加密保存…',
-      saved:'已加密保存至本机', warning:'本机存储不可用，请导出方案留存',
-      ready:'仅本人使用 · 5 分钟无操作后锁定', start:'个人工作区', fail:'载入失败，请刷新后再试。'
-    },
-    en: {
-      locked:'Locked.', wrong:'Could not unlock. Choose the matching key file.', verify:'Checking your key…',
-      previous:'This key does not match the local plans. Try the previous key.', transferring:'Transferring local plans…',
-      retry:'Transfer failed. The old records are intact. Refresh and try again.',
-      missing:'Open this page over HTTPS in a supported browser.', loading:'Opening your workspace…',
-      network:'Unable to load. Check your connection and refresh to try again.', busy:'Saving securely…',
-      saved:'Encrypted and saved on this device', warning:'Storage unavailable. Export your plans before leaving.',
-      ready:'Personal use · Locks after 5 minutes of inactivity', start:'Personal workspace', fail:'Unable to open. Please refresh and try again.'
-    }
-  };
-  let locale = 'zh', status = '', active = null, writes = Promise.resolve();
-  function message(id = '') {
-    status = id;
-    $('feedback').textContent = id ? notices[locale][id] : '';
-    $('feedback').classList.toggle('bad', ['wrong', 'previous', 'retry', 'fail', 'network', 'missing'].includes(id));
-  }
-  function translate(lang) {
-    locale = lang;
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-    for (const node of document.querySelectorAll('[data-zh][data-en]')) node.textContent = node.dataset[lang];
-    $('secret').placeholder = $('secret').ariaLabel = lang === 'zh' ? '粘贴钥匙内容' : 'Paste key';
-    $('language').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
-    message(status);
-  }
-  $('language').onclick = () => translate(locale === 'zh' ? 'en' : 'zh');
-  translate('zh');
-
   async function read(group, id, ctx) {
     if (!/^[a-f0-9]{64}$/.test(id)) throw Error('Package');
     const path = new URL('./p/' + id + '.bin', location.href);
@@ -269,18 +912,6 @@ iframe{width:100%;height:100%;display:block;border:none}
       ctx.key, bytes.subarray(12));
   }
 
-  function mode(loading) {
-    $('gate').setAttribute('aria-busy', String(loading));
-    $('key').disabled = $('enter').disabled = $('secret').disabled = $('skip').disabled = loading;
-    $('wait').hidden = !loading;
-    $('cancel').hidden = !loading && !active?.resume;
-  }
-  function transferMode(on) {
-    $('intro').hidden = $('choose').hidden = on;
-    $('migration').hidden = $('transfer').hidden = $('skip').hidden = !on;
-    $('secret').value = $('key').value = '';
-    $('manual').open = false;
-  }
   function close(id = 'locked') {
     const old = active;
     active = null;
@@ -296,14 +927,14 @@ iframe{width:100%;height:100%;display:block;border:none}
       old.packs.clear();
       old.files.clear();
       old.key = null;
+      old.model = old.groups = old.frame = null;
+      old.markup = '';
     }
-    transferMode(false);
+    $('mast').hidden=false;
     $('inside').hidden = true;
     $('gate').hidden = false;
     $('state').textContent = '';
-    mode(false);
-    message(id);
-    if (old) $('key').focus({preventScroll:true});
+    reset(id);
   }
   const lock = () => close();
   function monitor(ctx) {
@@ -346,13 +977,6 @@ iframe{width:100%;height:100%;display:block;border:none}
     ctx.packs.set(group, result);
     return result;
   }
-  async function importKey(text, usages) {
-    const bytes = toBytes(text.trim());
-    try {
-      if (bytes.length !== 32) throw Error('Invalid');
-      return await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, usages);
-    } finally { bytes.fill(0); }
-  }
   async function readDrafts(key, backup) {
     const [iv, record] = JSON.parse(backup);
     const data = await crypto.subtle.decrypt(cipher(toBytes(iv), draftAAD), key, toBytes(record));
@@ -365,67 +989,17 @@ iframe{width:100%;height:100%;display:block;border:none}
     const data = await crypto.subtle.encrypt(cipher(iv, draftAAD), key, plaintext);
     return JSON.stringify([toText(iv), toText(data)]);
   }
-  // Only reached after authenticating the new package. The previous key can
-  // decrypt one local record, never the new workspace or network resources.
-  async function migrate(ctx, previous) {
-    transferMode(true);
-    clearTimeout(ctx.loading);
-    ctx.loading = setTimeout(() => { if (ctx === active) lock(); }, maxIdle);
-    let feedback = '';
-    while (ctx === active) {
-      const text = await new Promise(resolve => {
-        const signal = ctx.controller.signal;
-        const cancel = () => ctx.resume(null);
-        ctx.resume = value => {
-          signal.removeEventListener('abort', cancel);
-          ctx.resume = null;
-          $('secret').value = $('key').value = '';
-          resolve(value);
-        };
-        signal.addEventListener('abort', cancel, {once:true});
-        mode(false);
-        message(feedback);
-        $('key').focus({preventScroll:true});
-      });
-      if (ctx !== active) return;
-      mode(true);
-      if (text === null) break;
-      message('transferring');
-      let drafts;
-      try {
-        drafts = await readDrafts(await importKey(text, ['decrypt']), previous);
-      } catch { feedback = 'previous'; continue; }
-      if (ctx !== active) return;
-      const json = JSON.stringify(drafts);
-      const record = await sealDrafts(ctx.key, utf.encode(json));
-      const checked = await readDrafts(ctx.key, record);
-      if (ctx !== active) return;
-      if (JSON.stringify(checked) !== json || localStorage.getItem(previousSlot) !== previous ||
-          localStorage.getItem(slot) !== null) throw Error('Changed');
-      localStorage.setItem(slot, record);
-      if (localStorage.getItem(slot) !== record) throw Error('Store');
-      if (localStorage.getItem(previousSlot) === previous) localStorage.removeItem(previousSlot);
-      break;
-    }
-    if (ctx !== active) return;
-    transferMode(false);
-    message('loading');
-  }
   async function openDrafts(ctx) {
     const key = ctx.key;
     const notify = id => {
       if (ctx === active) $('state').textContent = notices[locale][id];
     };
-    let drafts = {}, backup = fallback.get(slot), blocked = false, previous;
+    let drafts = {}, backup = fallback.get(slot), blocked = false;
     if (!backup) try {
       backup = localStorage.getItem(slot);
-      if (backup === null) previous = localStorage.getItem(previousSlot);
+      // Never overwrite a record created with a different, retired key.
+      if (backup === null && localStorage.getItem(previousSlot)) blocked=true;
     } catch { blocked = true; }
-    if (previous) {
-      await migrate(ctx, previous);
-      if (ctx !== active) return;
-      backup = localStorage.getItem(slot);
-    }
     if (backup) {
       try {
         drafts = await readDrafts(key, backup);
@@ -454,24 +1028,17 @@ iframe{width:100%;height:100%;display:block;border:none}
     };
   }
 
-  async function unlock(text) {
-    if (active?.resume) return active.resume(text);
+
+  async function launch(key) {
     if (active) return;
-    $('secret').value = $('key').value = '';
-    if (!globalThis.crypto?.subtle || !window.isSecureContext) return message('missing');
-    const ctx = active = {controller:new AbortController(), packs:new Map(), files:new Map(), blobs:new Map()};
-    mode(true);
-    message('verify');
+    stage('opening');
+    message();
+    const ctx = active = {key,controller:new AbortController(), packs:new Map(), files:new Map(), blobs:new Map()};
     $('wait').value = 5;
     ctx.loading = setTimeout(() => { if (active === ctx) close('network'); }, 120000);
-    let stage = 'wrong';
     try {
-      ctx.key = await importKey(text, ['decrypt','encrypt']);
-      text = '';
-      if (active !== ctx) return;
       const data = await read('list', manifest, ctx);
       if (active !== ctx) return;
-      stage = 'network';
       const index = JSON.parse(decoder.decode(data));
       if (index.v !== 1) throw Error('Version');
       ctx.groups = index.groups;
@@ -479,7 +1046,6 @@ iframe{width:100%;height:100%;display:block;border:none}
         for (const [name] of section.items) ctx.files.set(name, group);
       }
       $('wait').value = 14;
-      message('loading');
       await Promise.all(['app','small','voice','model'].map(async group => {
         await load(ctx, group);
         if (ctx === active) $('wait').value += 20;
@@ -487,10 +1053,8 @@ iframe{width:100%;height:100%;display:block;border:none}
       if (active !== ctx) return;
       await writes;
       if (active !== ctx) return;
-      stage = 'retry';
       const drafts = await openDrafts(ctx);
       if (active !== ctx) return;
-      stage = 'fail';
       window.privateDrafts = Object.freeze({
         ...drafts, lock, active: () => active === ctx,
         cached: name => active === ctx ? ctx.blobs.get(name) : undefined,
@@ -510,42 +1074,30 @@ iframe{width:100%;height:100%;display:block;border:none}
       frame.referrerPolicy = 'no-referrer';
       frame.addEventListener('load', () => {
         if (active !== ctx || !frame.contentDocument?.body) return;
-        if (!frame.contentDocument.querySelector('#pDesk')) return close('fail');
+        if (!frame.contentDocument.querySelector('#pDesk')) return close('network');
         clearTimeout(ctx.loading);
-        $('manual').open = false;
+        $('mast').hidden = true;
         $('inside').hidden = false;
         $('gate').hidden = true;
         $('wait').value = 100;
-        mode(false);
         monitor(ctx);
       }, {once:true});
       frame.srcdoc = ctx.markup;
       ctx.markup = '';
       $('inside').appendChild(frame);
-    } catch (err) {
-      if (active !== ctx) return;
-      if (stage === 'wrong' && ['TypeError','Network','Data'].some(s => err.name === s || err.message === s)) stage='network';
-      close(stage);
+
+    } catch {
+      if (active===ctx) close('network');
     }
   }
-  $('key').addEventListener('change', async e => {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    const pending = active;
-    e.target.value = '';
-    try {
-      if (f.size > 128) throw Error('Size');
-      const text = await f.text();
-      if (pending === active) await unlock(text);
-    } catch { if (pending === active) message(active?.resume ? 'previous' : 'wrong'); }
-  });
-  $('skip').onclick = () => active?.resume?.(null);
-  $('access').onsubmit = e => { e.preventDefault(); unlock($('secret').value); };
   $('lock').onclick = $('cancel').onclick = lock;
-  addEventListener('pagehide', () => { if (active) lock(); });
-  document.addEventListener('visibilitychange', () => {
-    if (active?.deadline && Date.now() >= active.deadline) lock();
+  addEventListener('pagehide',()=>active ? lock() : reset());
+  addEventListener('pageshow',e=>{if(e.persisted)lock();});
+  document.addEventListener('visibilitychange',()=>{
+    $('inside').style.visibility=document.hidden?'hidden':'';
+    if(active?.deadline && Date.now()>=active.deadline)lock();
   });
-})();
-</script>
-</body></html>
+
+})();</script>
+</body>
+</html>
